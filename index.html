@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Kiss Day – Madam Ji 💋</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+html,body{
+  margin:0;
+  padding:0;
+  height:100%;
+  font-family:'Segoe UI',sans-serif;
+  background:#080808;
+  color:#fff;
+  overflow:hidden;
+}
+
+/* Romantic moving background */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(255,100,140,.14), transparent 45%),
+    radial-gradient(circle at 70% 60%, rgba(200,120,180,.12), transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(255,80,120,.08), transparent 60%);
+  animation:bgMove 22s infinite alternate;
+  z-index:-1;
+}
+@keyframes bgMove{
+  from{transform:scale(1)}
+  to{transform:scale(1.12)}
+}
+
+.section{
+  display:none;
+  min-height:100vh;
+  text-align:center;
+  padding:60px 22px;
+}
+.section.active{display:block}
+
+/* Kiss GIF */
+.kiss-gif{
+  width:260px;
+  max-width:85%;
+  margin:40px auto 20px;
+  border-radius:12px;
+  filter:drop-shadow(0 0 35px rgba(255,120,160,.35));
+}
+
+/* Blur overlay for “kiss moment” */
+.blur{
+  position:fixed;
+  inset:0;
+  backdrop-filter: blur(10px);
+  opacity:0;
+  transition:opacity .8s;
+  pointer-events:none;
+  z-index:999;
+}
+
+/* Button */
+button{
+  margin-top:40px;
+  padding:14px 44px;
+  font-size:16px;
+  border-radius:40px;
+  border:1px solid rgba(255,140,180,.5);
+  background:transparent;
+  color:#ffb6c1;
+  cursor:pointer;
+  transition:.4s;
+}
+button:hover{
+  background:rgba(255,140,180,.12);
+  transform:scale(1.06);
+}
+
+/* Typing text */
+#typing{
+  max-width:820px;
+  margin:50px auto;
+  font-size:19px;
+  line-height:2.25;
+  white-space:pre-line;
+  min-height:340px;
+  color:#ffe4ea;
+}
+
+/* Floating kiss hearts */
+.kiss{
+  position:fixed;
+  bottom:-20px;
+  color:rgba(255,120,160,.7);
+  animation:floatUp linear infinite;
+  font-size:18px;
+}
+@keyframes floatUp{
+  from{transform:translateY(0);opacity:1}
+  to{transform:translateY(-120vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Soft romantic music -->
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/10/26/audio_6a8ccf4f69.mp3?filename=romantic-slow-piano-124245.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Whisper -->
+<audio id="whisper" preload="auto">
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5b3b7c0f94.mp3?filename=soft-female-whisper-ambient-110624.mp3">
+</audio>
+
+<!-- Kiss sound effect -->
+<audio id="kissSound" preload="auto">
+  <source src="https://cdn.pixabay.com/download/audio/2021/09/08/audio_97e0ab6e2d.mp3?filename=kiss-1-14071.mp3">
+</audio>
+
+<!-- Screen blur overlay -->
+<div class="blur" id="blurOverlay"></div>
+
+<!-- PAGE 1 -->
+<div class="section active" id="page1">
+  <img class="kiss-gif" src="https://media.giphy.com/media/G3va31oEEnIkM/giphy.gif" alt="kiss GIF">
+
+  <h1>Happy Kiss Day</h1>
+  <h2>Madam Ji 💋</h2>
+
+  <p style="opacity:.85;margin-top:20px">
+    Some kisses don’t touch lips…<br>
+    they touch the soul.
+  </p>
+
+  <button onclick="goNext()">Come a little closer</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="section" id="page2">
+  <img class="kiss-gif" src="https://media.giphy.com/media/G3va31oEEnIkM/giphy.gif" alt="kiss GIF">
+  <div id="typing"></div>
+</div>
+
+<script>
+function goNext(){
+  document.getElementById("page1").classList.remove("active");
+  document.getElementById("page2").classList.add("active");
+  playWhisper();
+  startTyping();
+  startKisses();
+}
+
+/* Play whisper */
+function playWhisper(){
+  const w = document.getElementById("whisper");
+  w.volume = 0.22;
+  w.play();
+}
+
+/* Typing effect + kiss sound + blur on main kiss moment */
+const text = `Madam Ji…
+
+A kiss is not about lips.
+It’s about the moment
+when the whole world pauses.
+
+If I were there,
+I wouldn’t rush.
+I wouldn’t speak.
+
+I’d just lean closer,
+close my eyes,
+and leave a kiss so soft —
+that it would stay with you
+long after the moment fades.
+
+Happy Kiss Day 💋`;
+
+let i = 0;
+function startTyping(){
+  const el = document.getElementById("typing");
+  const speed = 75;
+  const kissAudio = document.getElementById("kissSound");
+  const blur = document.getElementById("blurOverlay");
+
+  const interval = setInterval(()=>{
+    const char = text.charAt(i);
+    el.innerHTML += char;
+    
+    // Play kiss sound on punctuation or special moment
+    if([".",",","—","💋"].includes(char)){
+      kissAudio.currentTime = 0;
+      kissAudio.play();
+    }
+
+    // Show screen blur at “long after the moment fades”
+    if(el.innerHTML.includes("long after the moment fades")){
+      blur.style.opacity = 0.6;
+      setTimeout(()=>{blur.style.opacity = 0},1500);
+    }
+
+    i++;
+    if(i >= text.length) clearInterval(interval);
+  }, speed);
+}
+
+/* Floating kiss hearts */
+function startKisses(){
+  setInterval(()=>{
+    const k = document.createElement("div");
+    k.className="kiss";
+    k.innerHTML="💋";
+    k.style.left=Math.random()*100+"vw";
+    k.style.fontSize=16+Math.random()*20+"px";
+    k.style.animationDuration=6+Math.random()*7+"s";
+    document.body.appendChild(k);
+    setTimeout(()=>k.remove(),13000);
+  },500);
+}
+</script>
+
+</body>
+</html>
